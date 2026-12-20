@@ -23,7 +23,7 @@
 <script>
 const URL="https://xwuauarmakiqliqfbtzrb.supabase.co";
 const KEY="sb_publishable_B2J7BTD2GjZ630UGf3b9Lg_QPWe1ZDX";
-const supa=window.supabase.createClient(URL,KEY);
+const let supa=null; try{supa=window.supabase.createClient(URL,KEY);}catch(e){} 
 let myId=Math.random().toString(36).slice(2), lobby=null, room=null, partnerId=null, nick="", waiting=false;
 function add(t,me=false){let d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=t;document.getElementById("chat").appendChild(d);document.getElementById("chat").scrollTop=9999}
 async function findTwin(){
